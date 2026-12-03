@@ -100,7 +100,7 @@ if(cat && window.LADNO_LINES){
         '<div class="acts"><button class="btn line sm" type="button" data-more="'+id+'">Подробнее</button><button class="btn sm" type="button" data-add="'+id+'">В заявку</button></div></div></article>';
     }).join('');
     return '<section class="sec" id="'+s.id+'"><div class="wrap"><h2>'+s.name+' <small>'+(s.items.length? s.items.length+' поз.':'')+'</small></h2>'+
-      '<div class="goods">'+(cards||'<div class="nolist">Ассортимент этого раздела скоро появится. Уже сейчас можно оставить заявку или написать нам в MAX. <span class="todo">список от Алёны</span></div>')+'</div></div></section>';
+      '<div class="goods">'+(cards||'<div class="nolist">Ассортимент этого раздела скоро появится. Уже сейчас можно оставить заявку или написать нам в MAX.</div>')+'</div></div></section>';
   }).join('');
   cat.addEventListener('click',e=>{
     const a=e.target.closest('[data-add]'); if(a){ add(a.dataset.add, ITEMS[a.dataset.add].full); return; }
