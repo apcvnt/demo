@@ -78,7 +78,7 @@
     <li><a href="#contacts">Контакты</a></li>
   </ul>
   <div class="bottom">
-    <button class="btn block" type="button" data-chat>Спросить консультанта</button>
+    <a class="btn block" href="#zayavka" data-go-form>Оставить заявку</a>
     <a class="btn line block" href="https://max.ru/join/dplYfGCwXYH5dEIGvfwO4_H_sBzt-JHOqxUhsV0CYhI" target="_blank" rel="noopener">Написать в MAX</a>
     <a class="ph" href="tel:+79199345454">+7 919 934-54-54</a>
   </div>
@@ -142,8 +142,8 @@
       <aside class="zcall">
         <img src="assets/img/logo-round-light.webp" alt="" width="640" height="630" loading="lazy">
         <h3>Есть вопрос?</h3>
-        <p>Консультант «Ладно» подскажет состав и&nbsp;сроки и&nbsp;поможет выбрать — в&nbsp;любое время суток.</p>
-        <button class="btn light block" type="button" data-chat>Спросить консультанта</button>
+        <p>Подскажем состав и&nbsp;сроки и&nbsp;поможем выбрать — напишите нам в&nbsp;MAX.</p>
+        <a class="btn light block" href="https://max.ru/join/dplYfGCwXYH5dEIGvfwO4_H_sBzt-JHOqxUhsV0CYhI" target="_blank" rel="noopener">Написать в&nbsp;MAX</a>
         <p class="ph">Или позвоните:<br><a href="tel:+79199345454">+7 919 934-54-54</a></p>
       </aside>
     </div>
@@ -207,17 +207,6 @@
     <a href="pasta.html"><img src="assets/img/sq-pasta.webp" alt="Ладно Паста" width="154" height="145"><span>свежая паста и тесто</span></a>
   </div></div>
 </section>
-
-<button class="cloud" id="cloud" type="button" aria-label="Спросить консультанта" aria-expanded="false" aria-controls="chat">
-  <svg class="i"><use href="#i-chat"/></svg><span class="x" aria-hidden="true">×</span>
-  <span class="hint">Есть вопрос? Спросите консультанта</span>
-</button>
-<div class="chat" id="chat" role="dialog" aria-label="Консультант «Ладно»">
-  <header><img src="assets/img/logo-round.webp" alt=""><div><b>Консультант «Ладно»</b><span>отвечаем круглосуточно</span></div></header>
-  <div class="log" id="chatLog" aria-live="polite"></div>
-  <button class="human" type="button" id="human">Позвать администратора</button>
-  <form id="chatForm"><input id="chatInput" type="text" placeholder="Напишите вопрос…" autocomplete="off" aria-label="Ваш вопрос"><button type="submit" aria-label="Отправить"><svg class="i"><use href="#i-send"/></svg></button></form>
-</div>
 
 <div class="veil" id="veil"></div>
 <section class="sheet" id="sheet" role="dialog" aria-label="Моя заявка">
