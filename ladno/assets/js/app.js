@@ -29,12 +29,15 @@ function total(){ return cart.reduce((a,i)=>a+i.q,0); }
 function add(id,name){ const it=cart.find(i=>i.id===id); const src=(typeof ITEMS!=='undefined'&&ITEMS[id])||{};
   if(it) it.q++; else cart.push({id,name,q:1,p:src.p||0,u:src.u||''}); save(); paintCart(); }
 const rub=v=>Math.round(v).toLocaleString('ru-RU')+' ₽';
-function sum(){ return cart.reduce((a,i)=>a+(i.p||0)*i.q,0); }
+/* салаты для бокса: если в заявке есть бокс, они входят в его цену */
+const BOX='ny-salaty-0', inBox=i=>/^ny-salaty-[1-9]\d*$/.test(i.id) && cart.some(c=>c.id===BOX);
+const price=i=>inBox(i)?0:(i.p||0);
+function sum(){ return cart.reduce((a,i)=>a+price(i)*i.q,0); }
 function paintCart(){
   const n=total();
   $$('.cnt').forEach(c=>{ c.textContent=n; c.classList.toggle('on',n>0); });
   const html = cart.length ? cart.map(i=>
-    '<li><b>'+esc(i.name)+(i.p?'<small>'+rub(i.p)+' '+esc(i.u||'')+'</small>':'')+'</b><span class="qty"><button type="button" data-q="-1" data-id="'+i.id+'" aria-label="Меньше">−</button><span>'+i.q+'</span><button type="button" data-q="1" data-id="'+i.id+'" aria-label="Больше">+</button></span></li>').join('')
+    '<li><b>'+esc(i.name)+(inBox(i)?'<small>в боксе</small>':(i.p?'<small>'+rub(i.p)+' '+esc(i.u||'')+'</small>':''))+'</b><span class="qty"><button type="button" data-q="-1" data-id="'+i.id+'" aria-label="Меньше">−</button><span>'+i.q+'</span><button type="button" data-q="1" data-id="'+i.id+'" aria-label="Больше">+</button></span></li>').join('')
     : '<li class="empty">Пока пусто. Нажмите «В заявку» у блюда в каталоге — или просто напишите, что хотите, в комментарии.</li>';
   const s=sum(), ny=cart.some(i=>String(i.id).indexOf('ny-')===0);
   const foot = s ? '<li class="sum"><span>Итого примерно</span><b>'+rub(s)+'</b></li>'+
@@ -63,7 +66,7 @@ form.addEventListener('submit', async e=>{
   if(!CONFIG.orderUrl){ say('ok','Приём заявок с сайта ещё не подключён. '+back); return; }
   const payload={ name:form.name.value, phone:form.phone.value, comment:form.comment.value, delivery:form.delivery.value,
     address:form.address?form.address.value:'', date:form.date?form.date.value:'',
-    items:cart.map(i=>i.name+' × '+i.q+(i.p?' ('+rub(i.p*i.q)+')':'')), total:sum(), ny:cart.some(i=>String(i.id).indexOf('ny-')===0), page:location.href, session, sent_at:new Date().toISOString() };
+    items:cart.map(i=>i.name+' × '+i.q+(inBox(i)?' (в боксе)':(i.p?' ('+rub(i.p*i.q)+')':''))), total:sum(), ny:cart.some(i=>String(i.id).indexOf('ny-')===0), page:location.href, session, sent_at:new Date().toISOString() };
   try{
     const r=await fetch(CONFIG.orderUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     if(!r.ok) throw 0;

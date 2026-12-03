@@ -656,3 +656,22 @@ input[type=date].f-in{max-width:280px}
 .fbot a{color:#D9D1C6}
 .doc h1{font-size:clamp(26px,7.4vw,52px)}
 .price.pl{font-size:14.5px;font-weight:700;color:var(--acc-d)}
+
+/* ===== НОВЫЙ ГОД: плашки разделов с фото (03.12) ===== */
+.ny-menu{gap:14px;max-width:1040px}
+.ny-menu li{position:relative;overflow:hidden;padding:0;border:0;border-radius:22px;min-height:310px;
+  background-color:#3E2C20;background-size:cover;background-position:center;background-repeat:no-repeat;box-shadow:0 10px 26px rgba(62,44,32,.22);text-align:left}
+.ny-menu li::before{content:"";position:absolute;inset:0;background-image:inherit;background-size:cover;background-position:center;transition:transform .5s ease}
+.ny-menu li::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(30,20,14,0) 30%,rgba(30,20,14,.62) 58%,rgba(30,20,14,.93) 100%)}
+.ny-menu li a{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;
+  min-height:310px;height:100%;padding:20px 20px 18px;color:#fff;text-decoration:none;border-radius:22px;background:none!important;box-shadow:none!important}
+.ny-menu li:hover::before{transform:scale(1.06)}
+.ny-menu li:hover{box-shadow:0 0 0 3px #C9A36A,0 14px 30px rgba(62,44,32,.3)}
+.ny-menu b{font-family:var(--serif);font-weight:600;font-size:27px;line-height:1.05;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.ny-menu span{font-size:15px;line-height:1.4;color:rgba(255,255,255,.88)}
+.ny-menu em{align-self:flex-start;margin-top:4px;padding:5px 12px;border-radius:999px;background:#A3322F;color:#fff;font-size:15px;font-weight:800}
+.ny-menu .go{font-style:normal;font-weight:800;font-size:14px;letter-spacing:.02em;color:#F3D39B;margin-top:2px}
+@media (min-width:700px){.ny-menu{grid-template-columns:repeat(2,1fr)}.ny-menu li,.ny-menu li a{min-height:330px}}
+@media (min-width:1000px){.ny-menu{display:grid;grid-template-columns:repeat(3,1fr)}.ny-menu li{flex:none;text-align:left}.ny-menu li,.ny-menu li a{min-height:360px}}
+@media (prefers-reduced-motion:reduce){.ny-menu li::before{transition:none}}
