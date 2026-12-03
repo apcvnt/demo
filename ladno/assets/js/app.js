@@ -184,3 +184,11 @@ sRes.addEventListener('click',e=>{ if(e.target.closest('a')) closeAll(); });
 paintCart();
 
 
+
+/* ---------- фоновые фото плашек грузим, только когда до них долистали ---------- */
+(()=>{ const els=$$('[data-bg]'); if(!els.length) return;
+  const show=el=>{ el.style.backgroundImage='url('+el.dataset.bg+')'; el.removeAttribute('data-bg'); };
+  if(!('IntersectionObserver' in window)){ els.forEach(show); return; }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ show(e.target); io.unobserve(e.target); } }),{rootMargin:'300px'});
+  els.forEach(el=>io.observe(el));
+})();
