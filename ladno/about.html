@@ -48,8 +48,10 @@
           <a href="vprok.html" data-nav="vprok"><img src="assets/img/badge-vprok.webp" alt="" width="44" height="44"><span>Ладно Впрок<small>заморозка на каждый день</small></span></a>
           <a href="gotovo.html" data-nav="gotovo"><img src="assets/img/badge-gotovo.webp" alt="" width="44" height="44"><span>Ладно Готово<small>готовые блюда и полуфабрикаты</small></span></a>
           <a href="pasta.html" data-nav="pasta"><img src="assets/img/badge-pasta.webp" alt="" width="44" height="44"><span>Ладно Паста<small>свежая паста и тесто</small></span></a>
+          <a href="novyj-god.html" data-nav="ny"><img src="assets/img/badge-ny.webp" alt="" width="44" height="44"><span>Новогодний стол<small>праздничное меню</small></span></a>
         </div>
       </div>
+      <a class="nav-ny" href="novyj-god.html" data-nav="ny">Новый год</a>
       <a href="about.html" data-nav="about" aria-current="page">О нас</a>
       <a href="about.html#delivery">Доставка</a>
       <a href="index.html#reviews">Отзывы</a>
@@ -65,6 +67,7 @@
   <div class="top"><img src="assets/img/logo-mark.webp" alt="Ладно" width="758" height="282"><button class="iconbtn dark" type="button" data-close aria-label="Закрыть меню" style="font-size:30px">×</button></div>
   <ul>
     <li><a href="index.html" data-nav="home">Главная</a></li>
+    <li><a class="nav-ny" href="novyj-god.html" data-nav="ny"><img class="lb" src="assets/img/badge-ny.webp" alt="" width="40" height="40">Новогодний стол</a></li>
     <li><a href="sladko.html" data-nav="sladko"><img class="lb" src="assets/img/badge-sladko.webp" alt="" width="40" height="40">Ладно Сладко</a></li>
     <li><a href="vprok.html" data-nav="vprok"><img class="lb" src="assets/img/badge-vprok.webp" alt="" width="40" height="40">Ладно Впрок</a></li>
     <li><a href="gotovo.html" data-nav="gotovo"><img class="lb" src="assets/img/badge-gotovo.webp" alt="" width="40" height="40">Ладно Готово</a></li>
@@ -108,7 +111,7 @@
     <h2>Как получить заказ</h2>
     <div class="infos">
       <div class="cbox"><h3>Доставка</h3><p>По Тобольску и&nbsp;ближайшему пригороду. <span class="todo">стоимость и сроки</span></p></div>
-      <div class="cbox"><h3>Самовывоз</h3><p>г. Тобольск, 6-й микрорайон, д.&nbsp;110, корпус&nbsp;1.<br>Режим работы: 10:00–19:00 <span class="todo">проверить</span></p></div>
+      <div class="cbox"><h3>Самовывоз</h3><p>г. Тобольск, 6-й микрорайон, д.&nbsp;110, корпус&nbsp;1.<br>Режим работы: ежедневно 10:00–19:00</p></div>
       <div class="cbox"><h3>Оплата</h3><p>Наличные, перевод, карта <span class="todo">проверить</span>. Для «Ладно Сладко» — предоплата 50%, заказ за&nbsp;3&nbsp;дня.</p></div>
     </div>
   </div>
@@ -141,14 +144,22 @@
       <input class="f-in" id="fName" name="name" autocomplete="name" placeholder="Например, Ольга">
       <label class="f" for="fPhone">Телефон</label>
       <input class="f-in" id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required>
-      <label class="f" for="fCom">Комментарий</label>
-      <textarea class="f-in" id="fCom" name="comment" placeholder="Например: Наполеон к субботе, 2 кг"></textarea>
+      <label class="f" for="fDate">К какой дате <small>(необязательно)</small></label>
+      <input class="f-in" id="fDate" name="date" type="date">
       <div class="f" style="margin-bottom:0">Как получить</div>
       <div class="seg">
         <label><input type="radio" name="delivery" value="Самовывоз" checked><span>Заберу сам(а)</span></label>
         <label><input type="radio" name="delivery" value="Доставка"><span>Нужна доставка</span></label>
       </div>
-      <label class="agree"><input type="checkbox" name="agree" required><span>Согласен(на) на обработку персональных данных. <span class="todo">политику подготовим</span></span></label>
+      <div class="addr" id="fAddrBox" hidden>
+        <label class="f" for="fAddr">Адрес доставки</label>
+        <input class="f-in" id="fAddr" name="address" autocomplete="street-address" placeholder="Улица, дом, квартира">
+      </div>
+      <label class="f" for="fCom">Комментарий</label>
+      <textarea class="f-in" id="fCom" name="comment" placeholder="Например: Наполеон к субботе, 2 кг"></textarea>
+      <!-- НОВЫЙ ГОД: напоминание в форме, после праздников удалить -->
+      <p class="ny-formnote"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="18" width="34" height="8" rx="1.5"/><path d="M10 26v15h28V26M24 18v23"/><path d="M24 18c-3-6-11-8-11-3s8 3 11 3c3 0 11 2 11-3s-8-3-11 3z"/></g></svg><span><b>Новогодний заказ:</b> подтверждаем после предоплаты 50%. К&nbsp;каждому заказу — подарочный сертификат на&nbsp;январь.</span></p>
+      <label class="agree"><input type="checkbox" name="agree" required><span>Согласен(на) на&nbsp;обработку персональных данных по&nbsp;<a href="politika.html">политике конфиденциальности</a></span></label>
       <button class="btn block" type="submit">Отправить заявку</button>
       <div class="msg" id="orderMsg" role="status" aria-live="polite"></div>
     </form>
@@ -165,19 +176,42 @@
 </main>
 <footer id="contacts">
   <div class="wrap">
-    <div class="frow">
-      <img class="flogo" src="assets/img/logo-light.webp" alt="Ладно. Вкусно. Удобно. С любовью." width="900" height="341">
-      <div class="fi"><svg class="i"><use href="#i-truck"/></svg><div><b>Доставка</b>по Тобольску<br>и ближайшему пригороду</div></div>
-      <div class="fi"><svg class="i"><use href="#i-pin"/></svg><div><b>Самовывоз</b>г. Тобольск,<br>6-й микрорайон, д.&nbsp;110, корпус&nbsp;1</div></div>
-      <div class="fi"><svg class="i"><use href="#i-clock"/></svg><div><b>Режим работы</b>10:00 – 19:00 <span class="todo">или 9–20?</span></div></div>
-      <div class="soc">
-        <a href="https://vk.ru/makovkatob" target="_blank" rel="noopener" aria-label="ВКонтакте">ВК</a>
-        <a href="https://max.ru/join/dplYfGCwXYH5dEIGvfwO4_H_sBzt-JHOqxUhsV0CYhI" target="_blank" rel="noopener" aria-label="MAX">MAX</a>
+    <div class="fgrid">
+      <div class="fbrand">
+        <img class="flogo" src="assets/img/logo-light.webp" alt="Ладно. Вкусно. Удобно. С любовью." width="900" height="341" loading="lazy">
+        <p class="fmotto">Когда дома всё ладно</p>
+        <div class="soc">
+          <a href="https://vk.ru/makovkatob" target="_blank" rel="noopener" aria-label="ВКонтакте">ВК</a>
+          <a href="https://max.ru/join/dplYfGCwXYH5dEIGvfwO4_H_sBzt-JHOqxUhsV0CYhI" target="_blank" rel="noopener" aria-label="MAX">MAX</a>
+        </div>
+      </div>
+      <nav class="fcol" aria-label="Каталог">
+        <b>Каталог</b>
+        <a class="fny" href="novyj-god.html">Новогодний стол</a>
+        <a href="sladko.html">Ладно Сладко</a>
+        <a href="vprok.html">Ладно Впрок</a>
+        <a href="gotovo.html">Ладно Готово</a>
+        <a href="pasta.html">Ладно Паста</a>
+      </nav>
+      <nav class="fcol" aria-label="Покупателям">
+        <b>Покупателям</b>
+        <a href="about.html">О нас</a>
+        <a href="about.html#delivery">Доставка и оплата</a>
+        <a href="index.html#reviews">Отзывы</a>
+        <a href="#zayavka">Оставить заявку</a>
+        <a href="politika.html">Политика конфиденциальности</a>
+      </nav>
+      <div class="fcol fcont">
+        <b>Контакты</b>
+        <a class="fphone" href="tel:+79199345454">+7 919 934-54-54</a>
+        <div class="fi"><svg class="i"><use href="#i-pin"/></svg><span>г. Тобольск, 6-й микрорайон, д.&nbsp;110, корпус&nbsp;1</span></div>
+        <div class="fi"><svg class="i"><use href="#i-clock"/></svg><span>Ежедневно 10:00–19:00</span></div>
+        <div class="fi"><svg class="i"><use href="#i-truck"/></svg><span>Доставка по&nbsp;Тобольску и&nbsp;пригороду</span></div>
       </div>
     </div>
     <div class="fbot">
-      <p>Заказы: <a href="tel:+79199345454">+7 919 934-54-54</a> · ИП Баянова Алёна Сергеевна · ИНН 665404291856 · ОГРНИП 324723200115091</p>
-      <p>Дизайн и разработка — Студия сайтов «Ариадна», Тюмень.</p>
+      <p>© 2026 ЛАДНО · ИП Баянова Алёна Сергеевна · ИНН 665404291856 · ОГРНИП 324723200115091 · <a href="mailto:a.peyl@mail.ru">a.peyl@mail.ru</a></p>
+      <p>Сайт сделан в&nbsp;Студии сайтов «Ариадна»</p>
     </div>
   </div>
 </footer>
@@ -190,7 +224,7 @@
 </nav>
 <section class="sheet lsheet" id="linesSheet" role="dialog" aria-label="Каталог">
   <div class="sh"><h2>Каталог</h2><button class="iconbtn dark" type="button" data-close aria-label="Закрыть" style="font-size:30px">×</button></div>
-  <div class="body"><div class="sqgrid">
+  <div class="body"><a class="nysheet" href="novyj-god.html"><img src="assets/img/badge-ny.webp" alt="" width="56" height="56"><span><b>Новогодний стол</b><small>праздничное меню и подарок к заказу</small></span></a><div class="sqgrid">
     <a href="sladko.html"><img src="assets/img/sq-sladko.webp" alt="Ладно Сладко" width="154" height="145"><span>десерты и выпечка</span></a>
     <a href="vprok.html"><img src="assets/img/sq-vprok.webp" alt="Ладно Впрок" width="154" height="145"><span>заморозка на каждый день</span></a>
     <a href="gotovo.html"><img src="assets/img/sq-gotovo.webp" alt="Ладно Готово" width="154" height="145"><span>готовые блюда и полуфабрикаты</span></a>

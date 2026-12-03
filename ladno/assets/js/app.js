@@ -28,14 +28,21 @@ let cart = [];
 try { cart = JSON.parse(localStorage.getItem('ladno-cart')||'[]'); } catch(e){ cart=[]; }
 function save(){ try{ localStorage.setItem('ladno-cart',JSON.stringify(cart)); }catch(e){} }
 function total(){ return cart.reduce((a,i)=>a+i.q,0); }
-function add(id,name){ const it=cart.find(i=>i.id===id); if(it) it.q++; else cart.push({id,name,q:1}); save(); paintCart(); }
+function add(id,name){ const it=cart.find(i=>i.id===id); const src=(typeof ITEMS!=='undefined'&&ITEMS[id])||{};
+  if(it) it.q++; else cart.push({id,name,q:1,p:src.p||0,u:src.u||''}); save(); paintCart(); }
+const rub=v=>Math.round(v).toLocaleString('ru-RU')+' ₽';
+function sum(){ return cart.reduce((a,i)=>a+(i.p||0)*i.q,0); }
 function paintCart(){
   const n=total();
   $$('.cnt').forEach(c=>{ c.textContent=n; c.classList.toggle('on',n>0); });
   const html = cart.length ? cart.map(i=>
-    '<li><b>'+esc(i.name)+'</b><span class="qty"><button type="button" data-q="-1" data-id="'+i.id+'" aria-label="Меньше">−</button><span>'+i.q+'</span><button type="button" data-q="1" data-id="'+i.id+'" aria-label="Больше">+</button></span></li>').join('')
+    '<li><b>'+esc(i.name)+(i.p?'<small>'+rub(i.p)+' '+esc(i.u||'')+'</small>':'')+'</b><span class="qty"><button type="button" data-q="-1" data-id="'+i.id+'" aria-label="Меньше">−</button><span>'+i.q+'</span><button type="button" data-q="1" data-id="'+i.id+'" aria-label="Больше">+</button></span></li>').join('')
     : '<li class="empty">Пока пусто. Нажмите «В заявку» у блюда в каталоге — или просто напишите, что хотите, в комментарии.</li>';
-  $$('#cartList,#cartList2').forEach(u=>u.innerHTML=html);
+  const s=sum(), ny=cart.some(i=>String(i.id).indexOf('ny-')===0);
+  const foot = s ? '<li class="sum"><span>Итого примерно</span><b>'+rub(s)+'</b></li>'+
+    (ny?'<li class="sum pre"><span>Предоплата 50%</span><b>'+rub(s/2)+'</b></li>':'')+
+    '<li class="sumnote">Точную сумму администратор назовёт при подтверждении: вес блюд может немного отличаться.</li>' : '';
+  $$('#cartList,#cartList2').forEach(u=>u.innerHTML=html+foot);
   $$('.goods [data-add]').forEach(b=>{ const on=cart.some(i=>i.id===b.dataset.add); b.classList.toggle('added',on); b.textContent= on ? 'В заявке ✓' : 'В заявку'; });
 }
 $$('#cartList,#cartList2').forEach(u=>u.addEventListener('click',e=>{
@@ -47,6 +54,7 @@ $$('[data-go-form]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault
 $$('[data-open-cart]').forEach(b=>b.addEventListener('click',e=>{ e.preventDefault(); openPanel($('#sheet')); }));
 
 const form=$('#orderForm'), msg=$('#orderMsg');
+$$('input[name=delivery]',form).forEach(r=>r.addEventListener('change',()=>{ const on=form.delivery.value==='Доставка'; $('#fAddrBox').hidden=!on; if(on) $('#fAddr').focus(); }));
 form.addEventListener('submit', async e=>{
   e.preventDefault();
   const say=(k,h)=>{ msg.className='msg '+k; msg.innerHTML=h; };
@@ -56,7 +64,8 @@ form.addEventListener('submit', async e=>{
   const back='Позвоните: <a href="'+CONFIG.phoneHref+'">'+CONFIG.phone+'</a> или <a href="'+CONFIG.maxUrl+'" target="_blank" rel="noopener">напишите в MAX</a>.';
   if(!CONFIG.orderUrl){ say('ok','Приём заявок с сайта ещё не подключён. '+back); return; }
   const payload={ name:form.name.value, phone:form.phone.value, comment:form.comment.value, delivery:form.delivery.value,
-    items:cart.map(i=>i.name+' × '+i.q), page:location.href, session, sent_at:new Date().toISOString() };
+    address:form.address?form.address.value:'', date:form.date?form.date.value:'',
+    items:cart.map(i=>i.name+' × '+i.q+(i.p?' ('+rub(i.p*i.q)+')':'')), total:sum(), page:location.href, session, sent_at:new Date().toISOString() };
   try{
     const r=await fetch(CONFIG.orderUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     if(!r.ok) throw 0;
@@ -86,7 +95,7 @@ if(cat && window.LADNO_LINES){
       return '<article class="card"><button class="ph" type="button" data-more="'+id+'" aria-label="Подробнее: '+esc(it.n)+'">'+ph+
         (st?'<span class="badge '+st+'">'+(st==='stock'?'В наличии':'Под заказ')+'</span>':'')+'</button>'+
         '<div class="in"><h3>'+esc(it.n)+'</h3>'+(it.d?'<p class="d">'+esc(it.d)+'</p>':'')+
-        (it.p?'<div class="price">'+it.p.toLocaleString('ru-RU')+' ₽ <small>'+(it.u||'')+'</small></div>':'<div class="price na">Цена уточняется</div>')+
+        (it.p?'<div class="price">'+it.p.toLocaleString('ru-RU')+' ₽ <small>'+(it.u||'')+'</small></div>':(it.pl?'<div class="price pl">'+esc(it.pl)+'</div>':'<div class="price na">Цена уточняется</div>'))+
         '<div class="acts"><button class="btn line sm" type="button" data-more="'+id+'">Подробнее</button><button class="btn sm" type="button" data-add="'+id+'">В заявку</button></div></div></article>';
     }).join('');
     return '<section class="sec" id="'+s.id+'"><div class="wrap"><h2>'+s.name+' <small>'+(s.items.length? s.items.length+' поз.':'')+'</small></h2>'+
@@ -128,7 +137,7 @@ function more(id){
   let h='<div class="pline"><b>'+ln[0]+'</b><span>'+esc(it.sec)+'</span></div>'+
         '<h3 class="ptitle">'+title+'</h3>'+(it.d?'<p class="pdesc">'+esc(it.d)+'</p>':'')+
         '<div class="pprice">'+(it.p?'<b>'+it.p.toLocaleString('ru-RU')+' ₽</b>'+(unit?'<span class="pill">'+esc(unit)+'</span>':'')
-                                :'<b class="na">Цена уточняется</b>')+'</div>'+
+                                :(it.pl?'<b class="na">'+esc(it.pl)+'</b>':'<b class="na">Цена уточняется</b>'))+'</div>'+
         '<button class="btn pbuy" type="button" id="mAdd">'+ICO.cart+'<span>В заявку</span></button>';
   let info='<div class="pi wide">'+ICO.leaf+'<h4>Состав</h4><p>'+(it.c?esc(it.c):'Добавим в ближайшее время')+'</p></div>';
   if(it.k) info+='<div class="pi">'+ICO.fire+'<h4>КБЖУ на 100 г</h4><p><b>'+nf(it.k[0])+' ккал</b><br><span>Б: '+nf(it.k[1])+' г</span><br><span>Ж: '+nf(it.k[2])+' г</span><br><span>У: '+nf(it.k[3])+' г</span></p></div>';
@@ -188,7 +197,7 @@ document.addEventListener('click',()=>$$('.dd').forEach(d=>d.classList.remove('o
 
 /* ---------- поиск по каталогу ---------- */
 const sIn=$('#searchInput'), sRes=$('#searchRes');
-const PAGES={sladko:'sladko.html',vprok:'vprok.html',gotovo:'gotovo.html',pasta:'pasta.html'};
+const PAGES={sladko:'sladko.html',vprok:'vprok.html',gotovo:'gotovo.html',pasta:'pasta.html',ny:'novyj-god.html'};
 function searchIndex(){
   const out=[]; if(!window.LADNO_LINES) return out;
   for(const [k,l] of Object.entries(LADNO_LINES)) for(const s of l.sections) for(const it of s.items)

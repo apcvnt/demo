@@ -48,8 +48,10 @@
           <a href="vprok.html" data-nav="vprok"><img src="assets/img/badge-vprok.webp" alt="" width="44" height="44"><span>Ладно Впрок<small>заморозка на каждый день</small></span></a>
           <a href="gotovo.html" data-nav="gotovo"><img src="assets/img/badge-gotovo.webp" alt="" width="44" height="44"><span>Ладно Готово<small>готовые блюда и полуфабрикаты</small></span></a>
           <a href="pasta.html" data-nav="pasta"><img src="assets/img/badge-pasta.webp" alt="" width="44" height="44"><span>Ладно Паста<small>свежая паста и тесто</small></span></a>
+          <a href="novyj-god.html" data-nav="ny"><img src="assets/img/badge-ny.webp" alt="" width="44" height="44"><span>Новогодний стол<small>праздничное меню</small></span></a>
         </div>
       </div>
+      <a class="nav-ny" href="novyj-god.html" data-nav="ny">Новый год</a>
       <a href="about.html" data-nav="about">О нас</a>
       <a href="about.html#delivery">Доставка</a>
       <a href="index.html#reviews">Отзывы</a>
@@ -65,6 +67,7 @@
   <div class="top"><img src="assets/img/logo-mark.webp" alt="Ладно" width="758" height="282"><button class="iconbtn dark" type="button" data-close aria-label="Закрыть меню" style="font-size:30px">×</button></div>
   <ul>
     <li><a href="index.html" data-nav="home" aria-current="page">Главная</a></li>
+    <li><a class="nav-ny" href="novyj-god.html" data-nav="ny"><img class="lb" src="assets/img/badge-ny.webp" alt="" width="40" height="40">Новогодний стол</a></li>
     <li><a href="sladko.html" data-nav="sladko"><img class="lb" src="assets/img/badge-sladko.webp" alt="" width="40" height="40">Ладно Сладко</a></li>
     <li><a href="vprok.html" data-nav="vprok"><img class="lb" src="assets/img/badge-vprok.webp" alt="" width="40" height="40">Ладно Впрок</a></li>
     <li><a href="gotovo.html" data-nav="gotovo"><img class="lb" src="assets/img/badge-gotovo.webp" alt="" width="40" height="40">Ладно Готово</a></li>
@@ -95,9 +98,86 @@
       <h1 class="sr">Ладно — десерты, выпечка и полуфабрикаты в Тобольске</h1>
       <a class="btn" href="#catalog">Перейти в каталог <svg class="i"><use href="#i-arrow"/></svg></a>
     </div>
-    <div class="pic"><img src="assets/img/hero-woman.webp" alt="Девушка с бумажным пакетом «Ладно» на кухне" width="1108" height="560"></div>
+    <div class="pic"><img src="assets/img/hero-woman-ny.webp" alt="Девушка с бумажным пакетом «Ладно» у новогодней ёлки" width="1776" height="896"><!-- Новый год. После праздников вернуть: hero-woman.webp, width="1108" height="560" --></div>
   </div>
 </section>
+
+<!-- ===== НОВЫЙ ГОД: блок «Новогодний стол». После праздников удалить эту секцию целиком ===== -->
+<section class="ny" id="newyear" aria-labelledby="nyTitle">
+  <div class="wrap">
+    <div class="ny-card">
+      <svg class="ny-garland" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 6 Q125 52 250 10 T500 10 T750 10 T1000 6" fill="none" stroke="#4E553A" stroke-width="2"/>
+      </svg>
+      <div class="ny-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <svg class="ny-sprig l" viewBox="0 0 120 120" aria-hidden="true"><use href="#ny-sprig"/></svg>
+      <svg class="ny-sprig r" viewBox="0 0 120 120" aria-hidden="true"><use href="#ny-sprig"/></svg>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+        <g id="ny-sprig">
+          <path d="M6 6 L96 96" stroke="#6B4A2B" stroke-width="3" stroke-linecap="round"/>
+          <g stroke="#3F5A3A" stroke-width="3.2" stroke-linecap="round">
+            <path d="M18 18 l-12 10M18 18 l10 -12M32 32 l-16 12M32 32 l12 -16M46 46 l-18 13M46 46 l13 -18M60 60 l-18 12M60 60 l12 -18M74 74 l-15 10M74 74 l10 -15M86 86 l-10 6M86 86 l6 -10"/>
+          </g>
+          <g stroke="#5E7A52" stroke-width="2.4" stroke-linecap="round">
+            <path d="M25 25 l-14 6M25 25 l6 -14M39 39 l-16 7M39 39 l7 -16M53 53 l-16 6M53 53 l6 -16M67 67 l-13 5M67 67 l5 -13"/>
+          </g>
+          <circle cx="44" cy="70" r="9" fill="#A3322F"/><circle cx="41" cy="67" r="2.6" fill="#fff" opacity=".55"/>
+          <circle cx="70" cy="44" r="7" fill="#C9A36A"/><circle cx="68" cy="42" r="2" fill="#fff" opacity=".6"/>
+          <circle cx="58" cy="80" r="5" fill="#A3322F"/>
+        </g>
+      </defs></svg>
+
+      <p class="ny-kicker"><svg class="i"><use href="#i-snow"/></svg> Новогоднее меню</p>
+      <h2 id="nyTitle" class="ny-title">Новогодний стол<br>от&nbsp;Ладно</h2>
+      <p class="ny-sub">Праздник начинается со&nbsp;вкуса!</p>
+      <a class="ny-ribbon" href="#ny-gift"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="18" width="34" height="8" rx="1.5"/><path d="M10 26v15h28V26M24 18v23"/><path d="M24 18c-3-6-11-8-11-3s8 3 11 3c3 0 11 2 11-3s-8-3-11 3z"/></g></svg><span>Подарочный сертификат к&nbsp;каждому заказу</span></a>
+      <div class="ny-text">
+        <p>Встречайте Новый год красиво, вкусно и&nbsp;без лишней суеты. Мы уже позаботились о&nbsp;приготовлении праздничных блюд, чтобы вам осталось только выбрать любимое, накрыть стол и&nbsp;провести время с&nbsp;близкими.</p>
+        <p>В&nbsp;нашем новогоднем меню — аппетитные горячие блюда, изысканные закуски, салаты, десерты и&nbsp;гарниры. Всё приготовлено с&nbsp;вниманием к&nbsp;деталям, из&nbsp;качественных продуктов и, конечно, с&nbsp;любовью.</p>
+      </div>
+
+      <div class="ny-gift" id="ny-gift">
+        <img class="ny-gift-pic" src="assets/img/ny-gift.webp" alt="Новогоднее предложение Ладно: новогодний подарок к каждому заказу — подарочный сертификат на следующую покупку в январе" width="1080" height="1171" loading="lazy">
+        <div class="ny-gift-body">
+        <svg class="ny-gift-ic" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="18" width="34" height="8" rx="1.5"/><path d="M10 26v15h28V26M24 18v23"/><path d="M24 18c-3-6-11-8-11-3s8 3 11 3c3 0 11 2 11-3s-8-3-11 3z"/></g></svg>
+        <p class="ny-gift-k">Новогодний подарок от&nbsp;Ладно</p>
+        <h3 class="ny-gift-t">Мы хотим, чтобы праздник продолжился и&nbsp;после Нового года!</h3>
+        <p>К&nbsp;каждому заказу новогоднего меню — <b>подарочный сертификат на&nbsp;следующую покупку в&nbsp;январе</b>. Номинал сертификата станет приятным сюрпризом.</p>
+        <p class="ny-gift-n">Сертификатом можно оплатить до&nbsp;30% следующего заказа.</p>
+        <p class="ny-gift-f">Пусть это будет ещё один повод порадовать себя вкусной едой от&nbsp;ЛАДНО!</p>
+        </div>
+      </div>
+
+      <ul class="ny-menu">
+        <li><a href="novyj-god.html#goryachee"><b>Горячие блюда</b><span>утка с&nbsp;яблоками и&nbsp;апельсинами, крученики, долма, форель в&nbsp;слоёном тесте</span><em>от&nbsp;1&nbsp;500&nbsp;₽/кг</em></a></li>
+        <li><a href="novyj-god.html#gor-zakuski"><b>Горячие закуски</b><span>шампиньоны в&nbsp;беконе, куриный рулет, слоёный курник, сет из&nbsp;16&nbsp;тарталеток</span><em>от&nbsp;700&nbsp;₽</em></a></li>
+        <li><a href="novyj-god.html#hol-zakuski"><b>Холодные закуски</b><span>холодец, паштет из&nbsp;печени индейки, рулеты, форель «Гравлакс», язык</span><em>от&nbsp;300&nbsp;₽</em></a></li>
+        <li><a href="novyj-god.html#salaty"><b>Салаты</b><span>бокс из&nbsp;4&nbsp;бенто-салатов по&nbsp;600&nbsp;г на&nbsp;выбор: оливье, «Мимоза», «Гранатовый браслет» и&nbsp;ещё 6&nbsp;вкусов</span><em>бокс&nbsp;6&nbsp;000&nbsp;₽</em></a></li>
+        <li><a href="novyj-god.html#deserty"><b>Десерты</b><span>«Наполеон», карамельный «Медовик» с&nbsp;ягодной прослойкой, классический чизкейк</span><em>от&nbsp;2&nbsp;500&nbsp;₽</em></a></li>
+        <li><a href="novyj-god.html#garniry"><b>Гарниры для запекания</b><span>картофельный гратен, «крошка‑картошка» с&nbsp;беконом, цветная капуста с&nbsp;пармезаном</span><em>от&nbsp;200&nbsp;₽</em></a></li>
+      </ul>
+
+      <p class="ny-cta-text">Выбирайте то, что понравится вашей семье, и&nbsp;собирайте свой идеальный праздничный стол!</p>
+
+
+      <h3 class="ny-how-t">Как оформить заказ</h3>
+      <ol class="ny-how">
+        <li><b>1</b><span>Выберите понравившиеся блюда и&nbsp;соберите своё праздничное меню.</span></li>
+        <li><b>2</b><span>Оформите заказ на&nbsp;сайте.</span></li>
+        <li><b>3</b><span>Для подтверждения заказа необходима предоплата 50% от&nbsp;его стоимости.</span></li>
+        <li><b>4</b><span>Время получения заказов мы сообщим дополнительно, ближе к&nbsp;празднику.</span></li>
+      </ol>
+
+      <p class="ny-cta-text">Создайте свой новогодний стол вместе с&nbsp;ЛАДНО!</p>
+      <div class="ny-btns">
+        <a class="btn ny-btn" href="novyj-god.html">Смотреть всё меню <svg class="i"><use href="#i-arrow"/></svg></a>
+        <a class="btn line" href="#zayavka">Оставить заявку</a>
+      </div>
+      <p class="ny-slogan">Вкусно. Удобно. С&nbsp;любовью.</p>
+    </div>
+  </div>
+</section>
+<!-- ===== /НОВЫЙ ГОД ===== -->
 
 <section id="catalog" class="tight">
   <div class="wrap">
@@ -186,14 +266,22 @@
       <input class="f-in" id="fName" name="name" autocomplete="name" placeholder="Например, Ольга">
       <label class="f" for="fPhone">Телефон</label>
       <input class="f-in" id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required>
-      <label class="f" for="fCom">Комментарий</label>
-      <textarea class="f-in" id="fCom" name="comment" placeholder="Например: Наполеон к субботе, 2 кг"></textarea>
+      <label class="f" for="fDate">К какой дате <small>(необязательно)</small></label>
+      <input class="f-in" id="fDate" name="date" type="date">
       <div class="f" style="margin-bottom:0">Как получить</div>
       <div class="seg">
         <label><input type="radio" name="delivery" value="Самовывоз" checked><span>Заберу сам(а)</span></label>
         <label><input type="radio" name="delivery" value="Доставка"><span>Нужна доставка</span></label>
       </div>
-      <label class="agree"><input type="checkbox" name="agree" required><span>Согласен(на) на обработку персональных данных. <span class="todo">политику подготовим</span></span></label>
+      <div class="addr" id="fAddrBox" hidden>
+        <label class="f" for="fAddr">Адрес доставки</label>
+        <input class="f-in" id="fAddr" name="address" autocomplete="street-address" placeholder="Улица, дом, квартира">
+      </div>
+      <label class="f" for="fCom">Комментарий</label>
+      <textarea class="f-in" id="fCom" name="comment" placeholder="Например: Наполеон к субботе, 2 кг"></textarea>
+      <!-- НОВЫЙ ГОД: напоминание в форме, после праздников удалить -->
+      <p class="ny-formnote"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="18" width="34" height="8" rx="1.5"/><path d="M10 26v15h28V26M24 18v23"/><path d="M24 18c-3-6-11-8-11-3s8 3 11 3c3 0 11 2 11-3s-8-3-11 3z"/></g></svg><span><b>Новогодний заказ:</b> подтверждаем после предоплаты 50%. К&nbsp;каждому заказу — подарочный сертификат на&nbsp;январь.</span></p>
+      <label class="agree"><input type="checkbox" name="agree" required><span>Согласен(на) на&nbsp;обработку персональных данных по&nbsp;<a href="politika.html">политике конфиденциальности</a></span></label>
       <button class="btn block" type="submit">Отправить заявку</button>
       <div class="msg" id="orderMsg" role="status" aria-live="polite"></div>
     </form>
@@ -210,19 +298,42 @@
 </main>
 <footer id="contacts">
   <div class="wrap">
-    <div class="frow">
-      <img class="flogo" src="assets/img/logo-light.webp" alt="Ладно. Вкусно. Удобно. С любовью." width="900" height="341">
-      <div class="fi"><svg class="i"><use href="#i-truck"/></svg><div><b>Доставка</b>по Тобольску<br>и ближайшему пригороду</div></div>
-      <div class="fi"><svg class="i"><use href="#i-pin"/></svg><div><b>Самовывоз</b>г. Тобольск,<br>6-й микрорайон, д.&nbsp;110, корпус&nbsp;1</div></div>
-      <div class="fi"><svg class="i"><use href="#i-clock"/></svg><div><b>Режим работы</b>10:00 – 19:00 <span class="todo">или 9–20?</span></div></div>
-      <div class="soc">
-        <a href="https://vk.ru/makovkatob" target="_blank" rel="noopener" aria-label="ВКонтакте">ВК</a>
-        <a href="https://max.ru/join/dplYfGCwXYH5dEIGvfwO4_H_sBzt-JHOqxUhsV0CYhI" target="_blank" rel="noopener" aria-label="MAX">MAX</a>
+    <div class="fgrid">
+      <div class="fbrand">
+        <img class="flogo" src="assets/img/logo-light.webp" alt="Ладно. Вкусно. Удобно. С любовью." width="900" height="341" loading="lazy">
+        <p class="fmotto">Когда дома всё ладно</p>
+        <div class="soc">
+          <a href="https://vk.ru/makovkatob" target="_blank" rel="noopener" aria-label="ВКонтакте">ВК</a>
+          <a href="https://max.ru/join/dplYfGCwXYH5dEIGvfwO4_H_sBzt-JHOqxUhsV0CYhI" target="_blank" rel="noopener" aria-label="MAX">MAX</a>
+        </div>
+      </div>
+      <nav class="fcol" aria-label="Каталог">
+        <b>Каталог</b>
+        <a class="fny" href="novyj-god.html">Новогодний стол</a>
+        <a href="sladko.html">Ладно Сладко</a>
+        <a href="vprok.html">Ладно Впрок</a>
+        <a href="gotovo.html">Ладно Готово</a>
+        <a href="pasta.html">Ладно Паста</a>
+      </nav>
+      <nav class="fcol" aria-label="Покупателям">
+        <b>Покупателям</b>
+        <a href="about.html">О нас</a>
+        <a href="about.html#delivery">Доставка и оплата</a>
+        <a href="index.html#reviews">Отзывы</a>
+        <a href="#zayavka">Оставить заявку</a>
+        <a href="politika.html">Политика конфиденциальности</a>
+      </nav>
+      <div class="fcol fcont">
+        <b>Контакты</b>
+        <a class="fphone" href="tel:+79199345454">+7 919 934-54-54</a>
+        <div class="fi"><svg class="i"><use href="#i-pin"/></svg><span>г. Тобольск, 6-й микрорайон, д.&nbsp;110, корпус&nbsp;1</span></div>
+        <div class="fi"><svg class="i"><use href="#i-clock"/></svg><span>Ежедневно 10:00–19:00</span></div>
+        <div class="fi"><svg class="i"><use href="#i-truck"/></svg><span>Доставка по&nbsp;Тобольску и&nbsp;пригороду</span></div>
       </div>
     </div>
     <div class="fbot">
-      <p>Заказы: <a href="tel:+79199345454">+7 919 934-54-54</a> · ИП Баянова Алёна Сергеевна · ИНН 665404291856 · ОГРНИП 324723200115091</p>
-      <p>Дизайн и разработка — Студия сайтов «Ариадна», Тюмень.</p>
+      <p>© 2026 ЛАДНО · ИП Баянова Алёна Сергеевна · ИНН 665404291856 · ОГРНИП 324723200115091 · <a href="mailto:a.peyl@mail.ru">a.peyl@mail.ru</a></p>
+      <p>Сайт сделан в&nbsp;Студии сайтов «Ариадна»</p>
     </div>
   </div>
 </footer>
@@ -235,7 +346,7 @@
 </nav>
 <section class="sheet lsheet" id="linesSheet" role="dialog" aria-label="Каталог">
   <div class="sh"><h2>Каталог</h2><button class="iconbtn dark" type="button" data-close aria-label="Закрыть" style="font-size:30px">×</button></div>
-  <div class="body"><div class="sqgrid">
+  <div class="body"><a class="nysheet" href="novyj-god.html"><img src="assets/img/badge-ny.webp" alt="" width="56" height="56"><span><b>Новогодний стол</b><small>праздничное меню и подарок к заказу</small></span></a><div class="sqgrid">
     <a href="sladko.html"><img src="assets/img/sq-sladko.webp" alt="Ладно Сладко" width="154" height="145"><span>десерты и выпечка</span></a>
     <a href="vprok.html"><img src="assets/img/sq-vprok.webp" alt="Ладно Впрок" width="154" height="145"><span>заморозка на каждый день</span></a>
     <a href="gotovo.html"><img src="assets/img/sq-gotovo.webp" alt="Ладно Готово" width="154" height="145"><span>готовые блюда и полуфабрикаты</span></a>
