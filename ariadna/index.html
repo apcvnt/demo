@@ -377,7 +377,7 @@ html{scroll-behavior:smooth;}
 
       
       <div class="ah-actions ah-rv" style="--d:2.95s">
-        <a class="ah-cta" href="#contact">Получить бесплатный разбор
+        <a class="ah-cta" href="#contact">Получить бесплатную консультацию
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12m-5-5l5 5-5 5"/></svg>
         </a>
         <a class="ah-link" href="#examples">Смотреть портфолио</a>
@@ -401,6 +401,7 @@ var CONFIG = {
     desktop: { cols: 16, rows: 11 },
     mobile:  { cols: 8,  rows: 12 }
   },
+  exitRow: { desktop: 3, mobile: 7 },   // в каком ряду (считая от дальнего края) нить выходит через левую стену
   wallHeight: 0.9,          // высота стен
   extraOpenings: 0.10,      // доля убранных стен (больше — лабиринт «воздушнее»)
   mazeDim: 0.85,            // яркость лабиринта после того, как нить вышла (0..1)
@@ -655,7 +656,7 @@ function timeAtS(s) {
 }
 
 /* ------------------------------------------------------------------ maze */
-function buildMaze(cols, rows) {
+function buildMaze(cols, rows, exitRow) {
   var rand = rng(CONFIG.seed * 7919 + cols * 31 + rows);
   var h = [], v = [], r, c, i;
   for (r = 0; r <= rows; r++) { h.push([]); for (c = 0; c < cols; c++) h[r].push(true); }
@@ -673,9 +674,9 @@ function buildMaze(cols, rows) {
     else if (n[2] === 2) h[r][c] = false; else h[r + 1][c] = false;
     seen[n[1] * cols + n[0]] = 1; stack.push([n[0], n[1]]);
   }
-  /* путь нити: от входа (ближний правый угол) к выходу (дальний левый) */
+  /* путь нити: от входа (ближний правый угол) к выходу в левой стене */
   var prev = new Int32Array(cols * rows); for (i = 0; i < prev.length; i++) prev[i] = -1;
-  var goal = cols - 2, start = (rows - 1) * cols + cols - 1, q = [start], qi = 0; prev[start] = start;
+  var goal = exitRow * cols, start = (rows - 1) * cols + cols - 1, q = [start], qi = 0; prev[start] = start;
   while (qi < q.length) {
     var id = q[qi++]; c = id % cols; r = (id / cols) | 0;
     if (id === goal) break;
@@ -690,7 +691,7 @@ function buildMaze(cols, rows) {
   /* убираем часть внутренних стен — лабиринт становится «воздушнее» */
   for (r = 1; r < rows; r++) for (c = 0; c < cols; c++) if (h[r][c] && rand() < CONFIG.extraOpenings) h[r][c] = false;
   for (r = 0; r < rows; r++) for (c = 1; c < cols; c++) if (v[r][c] && rand() < CONFIG.extraOpenings) v[r][c] = false;
-  v[rows - 1][cols] = false; h[0][goal] = false;   // вход и выход
+  v[rows - 1][cols] = false; v[exitRow][0] = false;   // вход (справа) и выход (слева)
   return { cols: cols, rows: rows, h: h, v: v, cells: cells, rand: rand };
 }
 
@@ -708,7 +709,7 @@ function setupMaze() {
   var kind = isMobile ? 'mobile' : 'desktop';
   if (kind === mazeKind) return; mazeKind = kind;
   var dim = CONFIG.maze[kind], cols = dim.cols, rows = dim.rows;
-  maze = buildMaze(cols, rows);
+  maze = buildMaze(cols, rows, Math.min(rows - 1, CONFIG.exitRow[kind]));
   var X0 = -cols / 2, Z0 = -rows / 2, i, r, c;
   mazeR = Math.sqrt(cols * cols + rows * rows) / 2;
 
@@ -717,8 +718,8 @@ function setupMaze() {
   var first = maze.cells[0], last = maze.cells[maze.cells.length - 1];
   pts.push([X0 + cols + 1.6, yT, Z0 + ((first / cols) | 0) + .5]);
   for (i = 0; i < maze.cells.length; i++) { var id = maze.cells[i]; pts.push([X0 + (id % cols) + .5, yT, Z0 + ((id / cols) | 0) + .5]); }
-  var xl = X0 + (last % cols) + .5;
-  pts.push([xl, yT, Z0 - .7]); pts.push([xl, yT + .25, Z0 - 1.15]);
+  var zl = Z0 + ((last / cols) | 0) + .5;
+  pts.push([X0 - .55, yT, zl]); pts.push([X0 - .95, yT, zl + .12]);
   pts = chaikin(chaikin(pts));
   var len = 0, acc = [0];
   for (i = 1; i < pts.length; i++) { len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]); acc.push(len); }
@@ -956,7 +957,21 @@ function mul(a, b) {
 
 /* ------------------------------------------------------------------ resize */
 var ribData = new Float32Array(4), ptData = new Float32Array(6), rx = [], ry = [], rs = [], rw = [];
+/* телефон: срезаем пустоту под кнопкой — экран заканчивается сразу под «Смотреть портфолио»,
+   а заголовок и кнопка остаются ровно там, где были */
+function trimHero() {
+  hero.style.height = ''; mainEl.style.paddingTop = ''; mainEl.style.alignItems = '';
+  if (window.innerWidth >= 720) return;
+  fit();
+  var hr = hero.getBoundingClientRect(), cr = content.getBoundingClientRect(), mr = mainEl.getBoundingClientRect();
+  var bottom = cr.bottom - hr.top, pad = 34;
+  if (hr.height - bottom <= pad + 16) return;
+  mainEl.style.alignItems = 'flex-start';
+  mainEl.style.paddingTop = Math.round(cr.top - mr.top) + 'px';
+  hero.style.height = Math.round(bottom + pad) + 'px';
+}
 function resize() {
+  trimHero();
   var r = hero.getBoundingClientRect(); W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
   isMobile = W < 720 || W / H < 1.05;   // телефон или вертикальный планшет: лабиринт уходит на фон
   var kind = isMobile ? 'mobile' : 'desktop';
@@ -996,6 +1011,11 @@ function frame(dt) {
   var tgt = [0, 0, .4], eye = [tgt[0] + D * Math.sin(yaw) * Math.cos(el), D * Math.sin(el), tgt[2] + D * Math.cos(yaw) * Math.cos(el)];
   var VP = mul(perspective(fovy, aspect, .1, D * 4), lookAt(eye, tgt));
   var shX = 0, shY = isMobile ? mix(.2, .42, away) : mix(-.04, .06, away);
+  if (isMobile && path3.length) {   // крайняя точка выхода должна быть на экране
+    var pe = path3[path3.length - 1], cwe = VP[3] * pe.x + VP[7] * pe.y + VP[11] * pe.z + VP[15];
+    var pxe = ((VP[0] * pe.x + VP[4] * pe.y + VP[8] * pe.z + VP[12]) / cwe * .5 + .5) * W;
+    shX = Math.max(0, (22 - pxe) * 2 / W);
+  }
 
   /* ---------- нить: проекция 3D-части на экран + экранная часть до кнопки ---------- */
   var n = 0, tw = CONFIG.threadWidth;
@@ -1007,18 +1027,30 @@ function frame(dt) {
   }
   var ex = rx[n - 1], ey = ry[n - 1], ew = rw[n - 1];
   var hw = (isMobile ? 5 : 6.5) * tw;
-  /* от выхода из лабиринта — вверх, по «коридору» между шапкой и текстом, и вниз вдоль левого края */
-  var lane = L.lane;
-  var sw = chaikin(chaikin(chaikin([[ex, ey, 0], [ex - 14, mix(ey, lane, .6), 0], [ex - 80, lane, 0], [L.railX, lane, 0], [L.railX, L.railTop, 0]])));
+  /* от выхода в левой стене — плавно вниз вдоль лабиринта и прямо в кнопку */
+  var pdx = ex - rx[n - 2], pdy = ey - ry[n - 2], pl = Math.hypot(pdx, pdy) || 1; pdx /= pl; pdy /= pl;
+  var cy0 = L.ctaY, gapW = isMobile ? 12 : 34, rad = isMobile ? 16 : 34;
+  /* линия левой стены на экране: от точки выхода к ближнему левому углу */
+  var Zn = maze.rows / 2, X0w = -maze.cols / 2, yTw = CONFIG.wallHeight * .5;
+  var cwn = VP[3] * X0w + VP[7] * yTw + VP[11] * Zn + VP[15];
+  var wnx = ((VP[0] * X0w + VP[4] * yTw + VP[8] * Zn + VP[12]) / cwn + shX) * .5 * W + .5 * W;
+  var wny = (1 - (((VP[1] * X0w + VP[5] * yTw + VP[9] * Zn + VP[13]) / cwn + shY) * .5 + .5)) * H;
+  var wallAt = function (y) { return wny > ey + 1 ? mix(ex, wnx, clamp((y - ey) / (wny - ey), 0, 1.4)) : ex; };
+  var xMin = isMobile ? 8 : 18, xMax = L.ctaX - (isMobile ? 10 : 40);
+  var dTop = clamp(Math.min(ex, wallAt(ey + 60)) - gapW, xMin, xMax);
+  var dBot = clamp(wallAt(cy0) - gapW, xMin, Math.min(xMax, dTop));
+  var ctl = [[ex, ey, 0], [ex + pdx * 16, ey + pdy * 16, 0], [dTop, ey + 60, 0], [dBot, cy0 - rad * 1.3, 0], [dBot + rad * .45, cy0, 0], [L.ctaX + 6, cy0, 0]];
+  var sw = chaikin(chaikin(chaikin(ctl)));
+  L.flyX = mix(dTop, dBot, .5);
   var sl = 0, sacc = [0];
   for (i = 1; i < sw.length; i++) { sl += Math.hypot(sw[i][0] - sw[i - 1][0], sw[i][1] - sw[i - 1][1]); sacc.push(sl); }
-  for (i = 1; i < sw.length; i++) { var u = sacc[i] / sl, v;
-    rx[n] = sw[i][0]; ry[n] = sw[i][1]; rs[n] = mix(S_MAZE, S_SWOOP, u); rw[n] = mix(ew, hw, Math.min(1, u * 2.5)); n++; }
-  var gap = Math.max(4, L.ctaX - L.railX), rad = Math.min(16, gap * .9), railEnd = L.ctaY - rad, steps = Math.max(6, Math.round((railEnd - L.railTop) / 16));
-  for (i = 1; i <= steps; i++) { u = i / steps; rx[n] = L.railX; ry[n] = mix(L.railTop, railEnd, u); rs[n] = mix(S_SWOOP, S_RAIL, u); rw[n] = hw; n++; }
-  for (i = 1; i <= 8; i++) { u = i / 8; var a = u * Math.PI / 2;
-    rx[n] = L.railX + rad - Math.cos(a) * rad; ry[n] = railEnd + Math.sin(a) * rad; rs[n] = mix(S_RAIL, S_RAIL + .04, u); rw[n] = hw; n++; }
-  rx[n] = L.ctaX + 6; ry[n] = L.ctaY; rs[n] = 1; rw[n] = hw; n++;
+  var railSpan2 = Math.max(1, cy0 - L.railTop), sPrev = S_MAZE;
+  for (i = 1; i < sw.length; i++) { var u = sacc[i] / sl, sv;
+    if (sw[i][1] < L.railTop) sv = mix(S_MAZE, S_SWOOP, Math.min(1, u * 2.2));          // от выхода до уровня текста
+    else if (sw[i][1] < cy0 - 2) sv = S_SWOOP + clamp((sw[i][1] - L.railTop) / railSpan2, 0, 1) * (S_RAIL - S_SWOOP);  // вдоль текста
+    else sv = mix(S_RAIL, 1, clamp((sw[i][0] - dBot) / Math.max(1, L.ctaX + 6 - dBot), 0, 1));  // в кнопку
+    sv = Math.max(sv, sPrev); sPrev = sv;
+    rx[n] = sw[i][0]; ry[n] = sw[i][1]; rs[n] = i === sw.length - 1 ? 1 : sv; rw[n] = mix(ew, hw, Math.min(1, u * 4)); n++; }
 
   var hx = rx[0], hy = ry[0], headOn = Pg > 0 && Pg < 1;
   for (i = 0; i < n; i++) {
@@ -1045,7 +1077,7 @@ function frame(dt) {
     o = i * TS; var t0 = tp[o + 2]; if (t < t0) continue;
     var uu = clamp((t - t0) / tp[o + 3], 0, 1), e = 1 - Math.pow(1 - uu, 3);
     var tx = tp[o], ty = tp[o + 1], ph = tp[o + 5], amp = tp[o + 6] * (.35 + .65 * uu);
-    var x = mix(L.railX, tx, e) + Math.cos(time * tp[o + 7] + ph) * amp;
+    var x = mix(L.flyX || L.railX, tx, e) + Math.cos(time * tp[o + 7] + ph) * amp;
     var y = mix(ty + tp[o + 4] * .25, ty, e) + Math.sin(uu * Math.PI) * tp[o + 4] * (1 - uu * .5) + Math.sin(time * tp[o + 7] * 1.3 + ph) * amp;
     var ddx = x - mx, ddy = y - my, dd = Math.hypot(ddx, ddy), px = 0, py = 0;
     if (dd < Rb) { var fo = 1 - dd / Rb; fo = fo * fo * (46 + burst * 60) / (dd + .001); px = ddx * fo; py = ddy * fo; }
@@ -1353,7 +1385,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(function (
       <p class="as-kicker as-rv">Как идёт работа</p>
       <h2 class="as-h2 as-rv">От&nbsp;первого сообщения <em>до&nbsp;первой заявки</em></h2>
       <div class="as-steps">
-        <article class="as-step as-rv"><div class="as-num">1</div><div><h3>Бесплатный разбор</h3><p>Смотрю, как вас видят в&nbsp;интернете, и&nbsp;присылаю свои предложения.</p></div></article>
+        <article class="as-step as-rv"><div class="as-num">1</div><div><h3>Бесплатная консультация</h3><p>Смотрю, как вас видят в&nbsp;интернете, и&nbsp;рассказываю, что вам подойдёт.</p></div></article>
         <article class="as-step as-rv"><div class="as-num">2</div><div><h3>Разговор 15&nbsp;минут</h3><p>Выбираем, что вам нужно, фиксируем цену и&nbsp;срок в&nbsp;договоре.</p></div></article>
         <article class="as-step as-rv"><div class="as-num">3</div><div><h3>Материалы</h3><p>От&nbsp;вас&nbsp;— фото, список услуг и&nbsp;цены. От&nbsp;меня&nbsp;— контент-план и&nbsp;подготовка постов.</p></div></article>
         <article class="as-step as-rv"><div class="as-num">4</div><div><h3>Показ и&nbsp;правки</h3><p>Показываю сайт на&nbsp;телефоне и&nbsp;дорабатываю, пока он полностью вас не&nbsp;устроит.</p></div></article>
@@ -1448,16 +1480,16 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(function (
       <h2 class="as-h2 as-rv">Узнайте, <em>как вас видят клиенты</em></h2>
       <div class="as-cta-box as-rv">
         <div>
-          <p class="as-lead as-cta-intro" style="margin-top:0">Оставьте телефон и&nbsp;пару слов о&nbsp;бизнесе. За&nbsp;2&nbsp;рабочих дня пришлю разбор: как вас видят в&nbsp;Яндексе, на&nbsp;картах и&nbsp;в&nbsp;соцсетях, и&nbsp;три первых шага. Бесплатно и&nbsp;ни&nbsp;к&nbsp;чему не&nbsp;обязывает.</p>
+          <p class="as-lead as-cta-intro" style="margin-top:0">Оставьте телефон и&nbsp;пару слов о&nbsp;бизнесе. Я&nbsp;свяжусь с&nbsp;вами и&nbsp;расскажу, как вас видят в&nbsp;Яндексе, на&nbsp;картах и&nbsp;в&nbsp;соцсетях, и&nbsp;что поможет получать больше заявок. Консультация бесплатная и&nbsp;ни&nbsp;к&nbsp;чему не&nbsp;обязывает.</p>
         </div>
         <form class="as-form" id="as-form" novalidate>
           <div class="as-row2"><label>Как вас зовут<input type="text" name="name" autocomplete="name" placeholder="Имя" required></label>
           <label>Телефон<input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required></label></div>
-          <label>Что вас интересует<select name="interest"><option value="Разбор">Бесплатный разбор</option><option value="Сайт">Сайт</option><option value="Соцсети">Соцсети под ключ</option><option value="Ведение">Ведение соцсетей</option><option value="Не знаю">Пока не знаю</option></select></label>
+          <label>Что вас интересует<select name="interest"><option value="Консультация">Бесплатная консультация</option><option value="Сайт">Сайт</option><option value="Соцсети">Соцсети под ключ</option><option value="Ведение">Ведение соцсетей</option><option value="Не знаю">Пока не знаю</option></select></label>
           <label><span>Ваш бизнес и&nbsp;город <i style="font-style:normal;font-weight:500;color:#9AA2C4">(необязательно)</i></span><textarea name="about" placeholder="Например: автосервис, Тюмень"></textarea></label>
           <input class="as-hp" type="text" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="as-check"><input type="checkbox" name="agree" required><span>Согласен(на) на&nbsp;обработку персональных данных в&nbsp;соответствии с&nbsp;<a href="#politika">политикой конфиденциальности</a></span></label>
-          <button class="as-btn" type="submit">Прислать мне разбор</button>
+          <button class="as-btn" type="submit">Записаться на&nbsp;консультацию</button>
           <div class="as-msg" id="as-msg" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -1476,7 +1508,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(function (
     <div><b>Документы</b><p><a href="#politika">Политика конфиденциальности</a> · Самозанятая Павлова Альмира Рафаэльевна, ИНН&nbsp;720314156770</p></div>
   </footer>
 </div>
-<div class="as-sticky" id="as-sticky"><a class="as-btn" href="#contact">Получить бесплатный разбор</a></div>
+<div class="as-sticky" id="as-sticky"><a class="as-btn" href="#contact">Получить бесплатную консультацию</a></div>
 
 <script>
 /* ==========================================================================
@@ -1650,7 +1682,7 @@ form.addEventListener('submit', function (e) {
     <h3>3. Зачем я&nbsp;их использую</h3>
     <ul>
       <li>чтобы связаться с&nbsp;вами и&nbsp;ответить на&nbsp;заявку;</li>
-      <li>чтобы подготовить бесплатный разбор и&nbsp;предложение по&nbsp;вашему бизнесу;</li>
+      <li>чтобы провести бесплатную консультацию и&nbsp;подготовить предложение по&nbsp;вашему бизнесу;</li>
       <li>чтобы обсудить и&nbsp;выполнить работу, если мы договоримся о&nbsp;сотрудничестве.</li>
     </ul>
     <p>Рекламные рассылки без вашего отдельного согласия я&nbsp;не&nbsp;отправляю.</p>
